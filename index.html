@@ -1,138 +1,221 @@
 <!doctype html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Encode AI — Microbiome & Multi-Omics Precision Medicine</title>
-  <meta name="description" content="Encode AI builds IP-safe, agentic AI for microbiome & multi-omics discovery. Reproducible pipelines, on-prem or cloud." />
-  <!-- simple favicon (swap later with your logo) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='36' fill='white'>EA</text></svg>">
-  <!-- OG tags -->
-  <meta property="og:title" content="Encode AI — Microbiome & Multi-Omics Precision Medicine" />
-  <meta property="og:description" content="Agentic, reproducible AI pipelines. IP-safe by design." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=1200&auto=format&fit=crop" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Encode AI — Agentic AI for Translational Omics</title>
+  <meta name="description" content="Encode AI builds IP-safe, agentic AI for scRNA-seq and metagenomics: reproducible pipelines, explainable models, and on-prem options for translational research.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230A0F1F'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='34' fill='%23fff'>EA</text></svg>">
 
-  <!-- Tailwind (CDN) -->
+  <!-- Open Graph -->
+  <meta property="og:title" content="Encode AI — Agentic AI for Translational Omics">
+  <meta property="og:description" content="Rigor. Velocity. Impact. scGPT-HCL, mitochondrial axis modeling, and microbiome precision pipelines.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=1600&auto=format&fit=crop">
+
+  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            brand: { DEFAULT: "#ea4335" },  // red band & cookie card
-            ink: "#0f172a"                  // dark slate
+            ink: '#0a0f1f',            // deep ink
+            mist: '#f6f8fb',           // gentle bg
+            teal: { DEFAULT:'#0ea5a4', 700:'#0b807f' },
+            brand: { DEFAULT:'#e23d3d', 700:'#bf2f2f' }, // decisive accent
           },
-          fontFamily: { sans: ['Inter','system-ui','-apple-system','Segoe UI','Roboto','Helvetica','Arial','sans-serif'] }
+          fontFamily: { sans: ['Inter','system-ui','Segoe UI','Roboto','Helvetica','Arial','sans-serif'] },
+          boxShadow: { soft: '0 10px 30px -12px rgba(2,6,23,.25)' }
         }
       }
     }
   </script>
   <style>
-    .top-divider{ background-image: linear-gradient(to right, rgba(255,255,255,.14), rgba(255,255,255,0)); height:1px; }
-    .cookie { transform: translateY(12px); opacity: 0; }
-    .cookie.show { transform: translateY(0); opacity: 1; transition: .25s ease; }
-    .navlink { letter-spacing:.04em }
+    .fade { opacity:0; transform:translateY(6px); }
+    .fade.show { opacity:1; transform:translateY(0); transition: .25s ease; }
+    .divider { height:1px; background-image:linear-gradient(to right, rgba(2,6,23,.12), rgba(2,6,23,0)); }
   </style>
 </head>
-<body class="h-full text-slate-900 bg-white">
-  <!-- Header -->
-  <header class="relative z-20 bg-transparent">
-    <div class="max-w-7xl mx-auto px-6">
+<body class="h-full bg-mist text-slate-900 dark:bg-ink dark:text-white">
+
+  <!-- Nav -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-ink/80 backdrop-blur border-b border-black/5 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
       <div class="h-16 flex items-center justify-between">
-        <a href="#home" class="font-semibold tracking-tight">Encode AI, Inc.</a>
+        <a href="#top" class="font-semibold tracking-tight">Encode AI</a>
         <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
-          <a class="navlink hover:opacity-80" href="#home">HOME</a>
-          <a class="navlink hover:opacity-80" href="#about">ABOUT US</a>
-          <a class="navlink hover:opacity-80" href="#news">NEWS</a>
-          <a class="navlink hover:opacity-80" href="#contact">CONTACT US</a>
+          <a class="hover:text-teal" href="#work">WORK</a>
+          <a class="hover:text-teal" href="#pillars">PRINCIPLES</a>
+          <a class="hover:text-teal" href="#ethos">ETHOS</a>
+          <a class="hover:text-teal" href="#contact">CONTACT</a>
+          <button id="theme" class="rounded-md border px-2 py-1 border-black/10 dark:border-white/20" aria-label="Toggle theme">🌗</button>
         </nav>
-        <button id="mnav" class="md:hidden border rounded px-3 py-1">MENU</button>
+        <button id="menu" class="md:hidden rounded-md border px-3 py-1 border-black/10 dark:border-white/20">MENU</button>
       </div>
-      <div class="top-divider w-full"></div>
+    </div>
+    <div id="mobile" class="hidden md:hidden px-5 pb-4 space-y-2">
+      <a class="block px-3 py-2 rounded hover:bg-black/5 dark:hover:bg-white/10" href="#work">WORK</a>
+      <a class="block px-3 py-2 rounded hover:bg-black/5 dark:hover:bg-white/10" href="#pillars">PRINCIPLES</a>
+      <a class="block px-3 py-2 rounded hover:bg-black/5 dark:hover:bg-white/10" href="#ethos">ETHOS</a>
+      <a class="block px-3 py-2 rounded hover:bg-black/5 dark:hover:bg-white/10" href="#contact">CONTACT</a>
+      <button id="theme-m" class="w-full rounded border px-3 py-2 border-black/10 dark:border-white/20">Toggle theme</button>
     </div>
   </header>
 
   <!-- Hero -->
-  <section id="home" class="relative">
+  <section id="top" class="relative">
     <div class="absolute inset-0 -z-10">
-      <!-- Replace with your own image when ready -->
-      <img src="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=2000&auto=format&fit=crop"
+      <img src="https://images.unsplash.com/photo-1581091870622-7c02e5e86f52?q=80&w=2000&auto=format&fit=crop"
            alt="" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-slate-900/55"></div>
+      <div class="absolute inset-0 bg-ink/70"></div>
     </div>
-    <div class="max-w-6xl mx-auto px-6 py-28 sm:py-36 text-center text-white">
-      <h1 class="text-4xl sm:text-6xl font-extrabold drop-shadow">
-        Microbiome Precision Medicine
-      </h1>
-    </div>
-  </section>
-
-  <!-- Red tagline band -->
-  <section class="bg-brand text-white">
-    <div class="max-w-6xl mx-auto px-6 py-8">
-      <h2 class="text-2xl sm:text-3xl font-extrabold">
-        Next generation of microbiome & multi-omics precision medicine technologies
-      </h2>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 sm:py-32 text-white">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight">Agentic AI for Translational Omics</h1>
+        <p class="mt-5 text-lg text-white/90">
+          Rigor, velocity, and human impact. We build IP-safe systems that turn scRNA-seq and metagenomics into explanations, not just predictions.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contact" class="inline-flex items-center rounded-xl px-5 py-3 bg-teal text-ink font-semibold hover:bg-teal-700 hover:text-white">Request a demo</a>
+          <a href="#work" class="inline-flex items-center rounded-xl px-5 py-3 border border-white/30 hover:bg-white/10">See current work</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="max-w-6xl mx-auto px-6 py-14">
-    <p class="text-lg leading-8 text-slate-700">
-      <strong>Encode AI</strong> is an AI-biotech company focused on precision discovery through an
-      agentic, modality-agnostic platform. Using transformer embeddings (scGPT), hierarchical
-      contrastive learning, and graph-based explainability, we deliver reproducible, IP-safe analyses
-      across metagenomics, scRNA-seq, and multi-omics cohorts. We support on-prem deployments, strict
-      data-boundary controls, and audit-ready provenance to accelerate translational research and R&D.
-    </p>
+  <!-- Pillars -->
+  <section id="pillars" class="py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10 p-6 shadow-soft">
+          <h3 class="font-semibold text-lg">Rigor</h3>
+          <p class="mt-2 text-sm opacity-90">Versioned data & environments, donor-aware splits, audit-ready provenance, and explainability by design.</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10 p-6 shadow-soft">
+          <h3 class="font-semibold text-lg">Velocity</h3>
+          <p class="mt-2 text-sm opacity-90">Agentic QC, parallelized benchmarking, and reports you can ship to collaborators—same day.</p>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10 p-6 shadow-soft">
+          <h3 class="font-semibold text-lg">Impact</h3>
+          <p class="mt-2 text-sm opacity-90">Hypothesis-ready outputs: pathways, cell-state axes (e.g., mitochondrial stress), and candidate lists that line up with wet-lab next steps.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- News -->
-  <section id="news" class="bg-slate-50 border-y">
-    <div class="max-w-6xl mx-auto px-6 py-14">
-      <h3 class="text-2xl font-bold">News</h3>
-      <ul class="mt-4 space-y-2 text-slate-700">
-        <li>• Q4: Private beta for microbiome cohorts (invite-only).</li>
-        <li>• Preprint in preparation: Agentic QC & benchmarking for metagenomic pipelines.</li>
-      </ul>
+  <!-- Work / Now Shipping -->
+  <section id="work" class="py-16 bg-white dark:bg-ink">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <h2 class="text-3xl font-bold">Now shipping</h2>
+        <span class="text-sm opacity-80">On-prem or cloud • SOC2-friendly • GPU-ready</span>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- scGPT + HCL -->
+        <article class="rounded-2xl p-6 border border-black/10 dark:border-white/10 bg-mist dark:bg-ink/60">
+          <h3 class="font-semibold">scGPT Studio + HCL</h3>
+          <p class="opacity-90 mt-1 text-sm">Fine-tuned transformer embeddings with Hierarchical Contrastive Learning (cell type → patient → percent.mt).</p>
+          <ul class="list-disc pl-5 mt-3 text-sm space-y-1 opacity-90">
+            <li>Donor-aware splits, AMP, multi-GPU</li>
+            <li>Disentanglement: age / sex / treatment</li>
+            <li>Explainers: attention roll-ups, pathway overlays</li>
+          </ul>
+        </article>
+
+        <!-- Mito axis -->
+        <article class="rounded-2xl p-6 border border-black/10 dark:border-white/10 bg-mist dark:bg-ink/60">
+          <h3 class="font-semibold">Mitochondrial Axis Modeling</h3>
+          <p class="opacity-90 mt-1 text-sm">Model percent.mt as a continuous immune-dysregulation axis with PHATE/LMMs and clinical correlates.</p>
+          <ul class="list-disc pl-5 mt-3 text-sm space-y-1 opacity-90">
+            <li>PBMC, BAL, skin datasets harmonized</li>
+            <li>Batch-aware integration (SCTransform + Harmony)</li>
+            <li>Hypoxia/oxidative-stress signatures</li>
+          </ul>
+        </article>
+
+        <!-- Metagenomics -->
+        <article class="rounded-2xl p-6 border border-black/10 dark:border-white/10 bg-mist dark:bg-ink/60">
+          <h3 class="font-semibold">Microbiome Precision Pipelines</h3>
+          <p class="opacity-90 mt-1 text-sm">Agentic metagenomic workflows with canonical buckets, QC benchmarks, and reproducible reports.</p>
+          <ul class="list-disc pl-5 mt-3 text-sm space-y-1 opacity-90">
+            <li>Nextflow + Salmon/STAR, Kraken2 options</li>
+            <li>Provenance export (PDF/HTML)</li>
+            <li>On-prem boundary controls</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Roadmap strip -->
+      <div class="mt-10 rounded-2xl border border-black/10 dark:border-white/10 bg-mist dark:bg-ink/60 p-6">
+        <h3 class="font-semibold">Q4–Q2 Roadmap</h3>
+        <div class="mt-3 grid md:grid-cols-3 gap-4 text-sm">
+          <div><div class="font-medium">Q4</div><ul class="list-disc pl-5 mt-1 opacity-90"><li>Private beta: microbiome cohorts</li><li>Preprint: agentic QC for metagenomics</li></ul></div>
+          <div><div class="font-medium">Q1</div><ul class="list-disc pl-5 mt-1 opacity-90"><li>scGPT-HCL release notes + case study</li><li>Mito axis multi-tissue manuscript</li></ul></div>
+          <div><div class="font-medium">Q2</div><ul class="list-disc pl-5 mt-1 opacity-90"><li>lncRNA network atlas v1</li><li>Partner pilot — on-prem deployment</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ethos / Security -->
+  <section id="ethos" class="py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <h2 class="text-3xl font-bold">Ethos</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="rounded-2xl p-6 bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10">
+          <h3 class="font-semibold">IP-Safe by Default</h3>
+          <p class="text-sm opacity-90 mt-1">Strict boundary controls, on-prem support, and clear license lines between open and proprietary work.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10">
+          <h3 class="font-semibold">Reproducible Science</h3>
+          <p class="text-sm opacity-90 mt-1">Pinned envs, versioned data, donor-aware evaluation, exportable reports. No “mystery models.”</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white dark:bg-ink/60 border border-black/5 dark:border-white/10">
+          <h3 class="font-semibold">Human-Centered</h3>
+          <p class="text-sm opacity-90 mt-1">Design for clinicians & researchers: explain first, then automate. AI that makes collaboration easier.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="max-w-3xl mx-auto px-6 py-16">
-    <h3 class="text-2xl font-bold">Contact us</h3>
-    <p class="text-slate-700 mt-2">Tell us about your datasets and goals—get a tailored demo.</p>
+  <section id="contact" class="py-16 bg-white dark:bg-ink">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8 text-left">
+      <h2 class="text-3xl font-bold">Let’s accelerate discovery</h2>
+      <p class="mt-2 opacity-90">Send a brief on your cohort and goals—get a tailored demo.</p>
 
-    <!-- If you deploy on Netlify, this works out of the box -->
-    <form class="mt-6 grid gap-4 max-w-lg" name="contact" method="POST" data-netlify="true">
-      <input type="hidden" name="form-name" value="contact">
-      <input name="name" placeholder="Name" required class="border rounded-md px-3 py-2">
-      <input name="email" type="email" placeholder="Email" required class="border rounded-md px-3 py-2">
-      <textarea name="message" rows="4" placeholder="Message" class="border rounded-md px-3 py-2"></textarea>
-      <button class="bg-slate-900 text-white rounded-md px-5 py-3 font-semibold hover:bg-slate-800">Send</button>
-    </form>
-
-    <!-- If you use GitHub Pages/Vercel instead, swap the form to Formspree:
-    <form action="https://formspree.io/f/XXXXYYYY" method="POST" class="mt-6 grid gap-4 max-w-lg">
-      ...
-    </form>
-    -->
+      <!-- Netlify-ready form; swap to Formspree on GH Pages if desired -->
+      <form class="mt-6 grid gap-4 max-w-xl" name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact">
+        <input name="name" placeholder="Name" required class="rounded-lg px-3 py-2 border border-black/10 dark:border-white/20 bg-white dark:bg-ink/60">
+        <input name="email" type="email" placeholder="Email" required class="rounded-lg px-3 py-2 border border-black/10 dark:border-white/20 bg-white dark:bg-ink/60">
+        <textarea name="message" rows="4" placeholder="Message" class="rounded-lg px-3 py-2 border border-black/10 dark:border-white/20 bg-white dark:bg-ink/60"></textarea>
+        <button class="rounded-lg px-5 py-3 bg-teal text-ink font-semibold hover:bg-teal-700 hover:text-white">Request demo</button>
+        <p class="text-xs opacity-70">We never share your info. Optional NDA on request.</p>
+      </form>
+    </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-200">
-    <div class="max-w-7xl mx-auto px-6 py-10">
-      <div class="text-sm">&copy; <span id="year"></span> Encode AI, Inc. — All Rights Reserved.</div>
-      <div class="mt-6 text-xs opacity-70">This site uses privacy-friendly analytics. No ad tracking.</div>
+  <footer class="py-10 border-t border-black/5 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm opacity-80">© <span id="year"></span> Encode AI. All rights reserved.</p>
+      <div class="text-sm opacity-80 flex gap-4">
+        <a href="privacy.html" class="hover:text-teal">Privacy</a>
+        <a href="#" class="hover:text-teal">Security</a>
+        <a href="#" class="hover:text-teal">Terms</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Cookie Notice (remove if you use cookieless analytics only) -->
-  <div id="cookie" class="fixed right-6 bottom-6 w-[360px] bg-brand text-white rounded-xl shadow-xl p-5 cookie">
+  <!-- Cookie (optional) -->
+  <div id="cookie" class="fixed right-6 bottom-6 w-[360px] bg-brand text-white rounded-xl shadow-soft p-5 fade">
     <div class="font-semibold text-lg">This website uses cookies.</div>
     <p class="text-sm mt-2 opacity-95">
-      We use cookies only if you enable third-party tools (e.g., Google Analytics). You can opt out anytime in our Privacy page.
+      We use cookies only if you enable third-party tools (e.g., Google Analytics). For cookieless analytics, no banner is required.
     </p>
     <div class="mt-4 flex gap-2">
       <button id="accept" class="bg-white text-brand font-semibold px-4 py-2 rounded-md">ACCEPT</button>
@@ -141,25 +224,27 @@
   </div>
 
   <script>
-    // year
+    // Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // cookie banner logic
-    const box = document.getElementById('cookie');
-    if (!localStorage.getItem('cookie_ack')) {
-      setTimeout(()=> box.classList.add('show'), 400);
-    } else {
-      box.remove();
-    }
-    document.getElementById('accept')?.addEventListener('click', () => {
-      localStorage.setItem('cookie_ack','1'); box.remove();
+    // Theme toggle
+    const root = document.documentElement;
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && prefersDark)) root.classList.add('dark');
+
+    function toggleTheme(){ root.classList.toggle('dark'); localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; }
+    document.getElementById('theme')?.addEventListener('click', toggleTheme);
+    document.getElementById('theme-m')?.addEventListener('click', toggleTheme);
+
+    // Mobile menu
+    document.getElementById('menu')?.addEventListener('click', () => {
+      const m = document.getElementById('mobile'); m.classList.toggle('hidden');
     });
 
-    // simple mobile nav
-    document.getElementById('mnav')?.addEventListener('click', () => {
-      const nav = document.querySelector('header nav');
-      nav.classList.toggle('hidden');
-    });
+    // Cookie notice
+    const c = document.getElementById('cookie');
+    if (!localStorage.getItem('cookie_ack')) { setTimeout(()=> c.classList.add('show'), 400); } else { c.remove(); }
+    document.getElementById('accept')?.addEventListener('click', ()=>{ localStorage.setItem('cookie_ack','1'); c.remove(); });
   </script>
 </body>
 </html>
