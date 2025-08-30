@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Encode AI — Microbiome & Multi-Omics Precision Medicine</title>
+  <meta name="description" content="Encode AI builds IP-safe, agentic AI for microbiome & multi-omics discovery. Reproducible pipelines, on-prem or cloud." />
+  <!-- simple favicon (swap later with your logo) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23111'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='36' fill='white'>EA</text></svg>">
+  <!-- OG tags -->
+  <meta property="og:title" content="Encode AI — Microbiome & Multi-Omics Precision Medicine" />
+  <meta property="og:description" content="Agentic, reproducible AI pipelines. IP-safe by design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: "#ea4335" },  // red band & cookie card
+            ink: "#0f172a"                  // dark slate
+          },
+          fontFamily: { sans: ['Inter','system-ui','-apple-system','Segoe UI','Roboto','Helvetica','Arial','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .top-divider{ background-image: linear-gradient(to right, rgba(255,255,255,.14), rgba(255,255,255,0)); height:1px; }
+    .cookie { transform: translateY(12px); opacity: 0; }
+    .cookie.show { transform: translateY(0); opacity: 1; transition: .25s ease; }
+    .navlink { letter-spacing:.04em }
+  </style>
+</head>
+<body class="h-full text-slate-900 bg-white">
+  <!-- Header -->
+  <header class="relative z-20 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="h-16 flex items-center justify-between">
+        <a href="#home" class="font-semibold tracking-tight">Encode AI, Inc.</a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+          <a class="navlink hover:opacity-80" href="#home">HOME</a>
+          <a class="navlink hover:opacity-80" href="#about">ABOUT US</a>
+          <a class="navlink hover:opacity-80" href="#news">NEWS</a>
+          <a class="navlink hover:opacity-80" href="#contact">CONTACT US</a>
+        </nav>
+        <button id="mnav" class="md:hidden border rounded px-3 py-1">MENU</button>
+      </div>
+      <div class="top-divider w-full"></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative">
+    <div class="absolute inset-0 -z-10">
+      <!-- Replace with your own image when ready -->
+      <img src="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?q=80&w=2000&auto=format&fit=crop"
+           alt="" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-slate-900/55"></div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 py-28 sm:py-36 text-center text-white">
+      <h1 class="text-4xl sm:text-6xl font-extrabold drop-shadow">
+        Microbiome Precision Medicine
+      </h1>
+    </div>
+  </section>
+
+  <!-- Red tagline band -->
+  <section class="bg-brand text-white">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold">
+        Next generation of microbiome & multi-omics precision medicine technologies
+      </h2>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-6xl mx-auto px-6 py-14">
+    <p class="text-lg leading-8 text-slate-700">
+      <strong>Encode AI</strong> is an AI-biotech company focused on precision discovery through an
+      agentic, modality-agnostic platform. Using transformer embeddings (scGPT), hierarchical
+      contrastive learning, and graph-based explainability, we deliver reproducible, IP-safe analyses
+      across metagenomics, scRNA-seq, and multi-omics cohorts. We support on-prem deployments, strict
+      data-boundary controls, and audit-ready provenance to accelerate translational research and R&D.
+    </p>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="bg-slate-50 border-y">
+    <div class="max-w-6xl mx-auto px-6 py-14">
+      <h3 class="text-2xl font-bold">News</h3>
+      <ul class="mt-4 space-y-2 text-slate-700">
+        <li>• Q4: Private beta for microbiome cohorts (invite-only).</li>
+        <li>• Preprint in preparation: Agentic QC & benchmarking for metagenomic pipelines.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-3xl mx-auto px-6 py-16">
+    <h3 class="text-2xl font-bold">Contact us</h3>
+    <p class="text-slate-700 mt-2">Tell us about your datasets and goals—get a tailored demo.</p>
+
+    <!-- If you deploy on Netlify, this works out of the box -->
+    <form class="mt-6 grid gap-4 max-w-lg" name="contact" method="POST" data-netlify="true">
+      <input type="hidden" name="form-name" value="contact">
+      <input name="name" placeholder="Name" required class="border rounded-md px-3 py-2">
+      <input name="email" type="email" placeholder="Email" required class="border rounded-md px-3 py-2">
+      <textarea name="message" rows="4" placeholder="Message" class="border rounded-md px-3 py-2"></textarea>
+      <button class="bg-slate-900 text-white rounded-md px-5 py-3 font-semibold hover:bg-slate-800">Send</button>
+    </form>
+
+    <!-- If you use GitHub Pages/Vercel instead, swap the form to Formspree:
+    <form action="https://formspree.io/f/XXXXYYYY" method="POST" class="mt-6 grid gap-4 max-w-lg">
+      ...
+    </form>
+    -->
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="text-sm">&copy; <span id="year"></span> Encode AI, Inc. — All Rights Reserved.</div>
+      <div class="mt-6 text-xs opacity-70">This site uses privacy-friendly analytics. No ad tracking.</div>
+    </div>
+  </footer>
+
+  <!-- Cookie Notice (remove if you use cookieless analytics only) -->
+  <div id="cookie" class="fixed right-6 bottom-6 w-[360px] bg-brand text-white rounded-xl shadow-xl p-5 cookie">
+    <div class="font-semibold text-lg">This website uses cookies.</div>
+    <p class="text-sm mt-2 opacity-95">
+      We use cookies only if you enable third-party tools (e.g., Google Analytics). You can opt out anytime in our Privacy page.
+    </p>
+    <div class="mt-4 flex gap-2">
+      <button id="accept" class="bg-white text-brand font-semibold px-4 py-2 rounded-md">ACCEPT</button>
+      <a href="privacy.html" class="underline text-white/90 px-2 py-2">Learn more</a>
+    </div>
+  </div>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // cookie banner logic
+    const box = document.getElementById('cookie');
+    if (!localStorage.getItem('cookie_ack')) {
+      setTimeout(()=> box.classList.add('show'), 400);
+    } else {
+      box.remove();
+    }
+    document.getElementById('accept')?.addEventListener('click', () => {
+      localStorage.setItem('cookie_ack','1'); box.remove();
+    });
+
+    // simple mobile nav
+    document.getElementById('mnav')?.addEventListener('click', () => {
+      const nav = document.querySelector('header nav');
+      nav.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
